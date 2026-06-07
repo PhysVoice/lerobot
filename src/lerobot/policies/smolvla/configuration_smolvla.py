@@ -106,6 +106,13 @@ class SmolVLAConfig(PreTrainedConfig):
     # Real-Time Chunking (RTC) configuration
     rtc_config: RTCConfig | None = None
 
+    # Forward-compat fields from newer lerobot (training-only; inert at inference).
+    # Present in checkpoints trained on upstream lerobot; declared here so the older
+    # laptop config parser accepts them instead of raising DecodingError.
+    use_peft: bool = False
+    compile_model: bool = False
+    compile_mode: str | None = None
+
     def __post_init__(self):
         super().__post_init__()
 
